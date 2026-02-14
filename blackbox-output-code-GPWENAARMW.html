@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Admirer</title>
+    <style>
+        /* Global Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif; /* Elegant serif font for romantic feel */
+            background: linear-gradient(135deg, #f8e8e8 0%, #e8f5e8 50%, #f5f5dc 100%); /* Soft pastel gradient */
+            color: #5a5a5a; /* Soft sage for text */
+            overflow: hidden; /* Prevent scrollbars during animations */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            transition: background 1s ease; /* Smooth background transition */
+        }
+
+        /* Sparkle Particles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700; /* Light gold */
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: sparkle-float 4s infinite ease-in-out;
+        }
+
+        @keyframes sparkle-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 1; }
+        }
+
+        /* Mailbox Scene */
+        #mailbox-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .mailbox {
+            width: 200px;
+            height: 250px;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 192, 203, 0.5)); /* Soft pink glow */
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Letter Scene */
+        #letter-scene {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            position: relative;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        #letter-scene.show {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .letter {
+            background: #faf0e6; /* Beige */
+            border: 2px solid #f0e68c; /* Light gold border */
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            font-size: 18px;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .letter::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 20px solid #faf0e6;
+        }
+
+        .admirer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 16px;
+        }
+
+        .cactus {
+            width: 40px;
+            height: 40px;
+            margin-left: 10px;
+        }
+
+        /* Animations */
+        .mailbox.open {
+            animation: open-mailbox 1s ease forwards;
+        }
+
+        @keyframes open-mailbox {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(-90deg); }
+        }
+
+        .envelope {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 100px;
+            background: #ffe4e1; /* Soft pink */
+            border: 2px solid #f0e68c;
+            border-radius: 5px;
+            opacity: 0;
+            animation: slide-out 1.5s ease forwards;
+        }
+
+        @keyframes slide-out {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -200px) scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sparkle Particles -->
+    <div class="sparkle" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+    <div class="sparkle" style="top: 30%; left: 70%; animation-delay: 1s;"></div>
+    <div class="sparkle" style="top: 60%; left: 40%; animation-delay: 2s;"></div>
+    <div class="sparkle" style="top: 80%; left: 80%; animation-delay: 3s;"></div>
+
+    <!-- Mailbox Scene -->
+    <div id="mailbox-scene">
+        <svg class="mailbox" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+            <!-- Mailbox Body -->
+            <rect x="20" y="50" width="160" height="180" fill="#deb887" stroke="#daa520" stroke-width="2" rx="10"/>
+            <!-- Mailbox Door -->
+            <rect x="30" y="60" width="140" height="160" fill="#f5deb3" stroke="#daa520" stroke-width="2" rx="5"/>
+            <!-- Slot -->
+            <rect x="70" y="70" width="60" height="10" fill="#8b4513"/>
+            <!-- Handle -->
+            <circle cx="100" cy="120" r="5" fill="#daa520"/>
+        </svg>
+    </div>
+
+    <!-- Letter Scene -->
+    <div id="letter-scene">
+        <div class="letter">
+            “Haii, happy valentine's dayy yaaa.<br>
+            sorry aku ngasihnya pakai perantaraa soalnya agak takut klau ngasih sendiri (hehe),<br>
+            kalau pun kamu tau kira kira aku siapa, pleasee bersikaplah layaknya pesan dan coklat ini ga pernah adaa.<br>
+            i hope you have a really nice dayyy”
+            <div class="admirer">
+                — your secret admirer
+                <svg class="cactus" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Cactus Body -->
+                    <ellipse cx="20" cy="25" rx="8" ry="12" fill="#228b22"/>
+                    <!-- Arms -->
+                    <ellipse cx="12" cy="20" rx="4" ry="6" fill="#228b22"/>
+                    <ellipse cx="28" cy="20" rx="4" ry="6" fill="#228b22"/>
+                    <!-- Spikes -->
+                    <circle cx="16" cy="18" r="1" fill="#32cd32"/>
+                    <circle cx="24" cy="18" r="1" fill="#32cd32"/>
+                    <!-- Ribbon -->
+                    <rect x="18" y="10" width="4" height="2" fill="#4169e1" rx="1"/>
+                    <rect x="19" y="8" width="2" height="4" fill="#4169e1" rx="1"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mailbox = document.querySelector('.mailbox');
+        const mailboxScene = document.getElementById('mailbox-scene');
+        const letterScene = document.getElementById('letter-scene');
+
+        mailbox.addEventListener('click', () => {
+            // Add open class to mailbox
+            mailbox.classList.add('open');
+
+            // Create and animate envelope
+            const envelope = document.createElement('div');
+            envelope.classList.add('envelope');
+            mailboxScene.appendChild(envelope);
+
+            // After envelope animation, transition to letter scene
+            setTimeout(() => {
+                mailboxScene.style.display = 'none';
+                letterScene.classList.add('show');
+                document.body.style.background = 'linear-gradient(135deg, #f0f8ff 0%, #faf0e6 50%, #e8f5e8 100%)'; // Softer transition background
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
